@@ -1,0 +1,1783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09090b">
+<meta name="description" content="CEQA Offenders is a public ranking of the law firms, union fronts, and neighborhood groups using the California Environmental Quality Act to delay housing. Figures are drawn from court records, city files, and federal disclosures.">
+<title>CEQA Offenders — The California Delay Ledger</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ff2a1f'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Arial Black,sans-serif' font-size='18' fill='%2309090b'%3EC%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #09090b;
+    --bg-2: #101013;
+    --card: #141417;
+    --card-2: #1b1b20;
+    --ink: #f4f0e6;
+    --muted: #b7b0a4;
+    --faint: #8f887c;
+    --line: rgba(244, 240, 230, 0.12);
+    --line-strong: rgba(244, 240, 230, 0.22);
+    --red: #ff2a1f;
+    --red-2: #ff5a45;
+    --gold: #e4b15a;
+    --display: "Avenir Next Condensed", "Arial Narrow", "Helvetica Neue", Impact, sans-serif;
+    --sans: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+    --serif: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+    --shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 1.05rem;
+    line-height: 1.55;
+    text-rendering: optimizeLegibility;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  button, input, textarea { font: inherit; color: inherit; }
+  ::selection { background: var(--red); color: #fff; }
+
+  .skip {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    background: var(--ink);
+    color: #111;
+    padding: 0.5rem 0.8rem;
+    z-index: 20;
+  }
+  .skip:focus { top: 0.75rem; }
+
+  .progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--red);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    z-index: 30;
+  }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.85rem 1.25rem;
+    background: rgba(9, 9, 11, 0.86);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--line);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-decoration: none;
+    font-family: var(--display);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+  .brand-mark {
+    width: 1.7rem;
+    height: 1.7rem;
+    display: grid;
+    place-items: center;
+    background: var(--red);
+    color: #1a0504;
+    font-weight: 800;
+  }
+  .nav { position: relative; }
+  .nav-links { display: flex; gap: 1.25rem; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .menu-btn {
+    display: none;
+    background: transparent;
+    border: 1px solid var(--line-strong);
+    padding: 0.4rem 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    cursor: pointer;
+  }
+
+  .wrap { width: min(1120px, calc(100% - 2rem)); margin-inline: auto; }
+  .wrap-wide { width: min(1240px, calc(100% - 1.5rem)); margin-inline: auto; }
+  section, .dossier, .case, .row, .face { scroll-margin-top: 4.75rem; }
+
+  .hero {
+    position: relative;
+    padding: 3.5rem 0 4rem;
+    background:
+      radial-gradient(ellipse 70% 55% at 85% -10%, rgba(255, 42, 31, 0.22), transparent 55%),
+      radial-gradient(ellipse 40% 40% at 0% 100%, rgba(228, 177, 90, 0.08), transparent 50%),
+      var(--bg);
+  }
+  .kicker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1rem;
+    align-items: center;
+    color: var(--gold);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-size: 0.74rem;
+    font-weight: 600;
+    margin: 0 0 1.25rem;
+  }
+  .kicker span { color: var(--faint); letter-spacing: 0.14em; }
+  h1 {
+    font-family: var(--display);
+    font-weight: 750;
+    font-size: clamp(3.4rem, 10.4vw, 7.4rem);
+    line-height: 0.84;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    margin: 0;
+    max-width: 100%;
+  }
+  h1 em {
+    font-style: normal;
+    color: var(--red);
+    display: block;
+  }
+  .lede {
+    font-family: var(--serif);
+    font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+    line-height: 1.35;
+    max-width: min(38rem, 100%);
+    margin: 1.4rem 0 0;
+    color: var(--ink);
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.8rem;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    background: var(--red);
+    color: #1a0504;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 0.82rem;
+    padding: 0.9rem 1.15rem;
+    border: 1px solid var(--red);
+    cursor: pointer;
+    transition: transform 0.25s ease, background 0.25s ease;
+  }
+  .btn:hover { transform: translateY(-2px); background: var(--red-2); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--line-strong);
+  }
+  .btn-ghost:hover { background: rgba(255, 255, 255, 0.04); }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    margin-top: 3rem;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .stat {
+    background: rgba(9, 9, 11, 0.72);
+    padding: 1.15rem 1rem 1.2rem;
+    min-height: 8.5rem;
+    transition: background 0.3s ease;
+  }
+  .stat:hover { background: #160d0c; }
+  .stat b {
+    display: block;
+    font-family: var(--display);
+    font-size: clamp(2.3rem, 4vw, 3.6rem);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+  .stat span {
+    display: block;
+    margin-top: 0.55rem;
+    color: var(--muted);
+    font-size: 0.86rem;
+    line-height: 1.35;
+  }
+  .stat small {
+    display: block;
+    margin-top: 0.35rem;
+    color: var(--faint);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 0.65rem;
+  }
+
+  .ticker {
+    margin-top: 2.5rem;
+    overflow: hidden;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .ticker-track {
+    display: flex;
+    gap: 2.2rem;
+    width: max-content;
+    padding: 0.75rem 0;
+    animation: ticker 70s linear infinite;
+    font-family: var(--display);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(244, 240, 230, 0.38);
+    font-size: 0.95rem;
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .section { padding: 5rem 0; }
+  .section-h {
+    display: grid;
+    gap: 0.8rem;
+    margin-bottom: 2rem;
+  }
+  .eyebrow {
+    margin: 0;
+    color: var(--red);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-size: 0.74rem;
+    font-weight: 700;
+  }
+  h2 {
+    font-family: var(--display);
+    font-size: clamp(2.6rem, 6vw, 4.6rem);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    margin: 0;
+    font-weight: 700;
+  }
+  .deck {
+    margin: 0;
+    max-width: 40rem;
+    color: var(--muted);
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    line-height: 1.45;
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  .prose p { margin: 0 0 1rem; }
+  .prose strong { color: var(--ink); font-weight: 700; }
+
+  .numbers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .num {
+    background: var(--card);
+    padding: 1.15rem 1rem 1.25rem;
+    min-height: 9rem;
+    transition: background 0.3s ease;
+  }
+  .num:hover { background: #1c1211; }
+  .num b {
+    display: block;
+    font-family: var(--display);
+    font-size: clamp(2.2rem, 4vw, 3.3rem);
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+  }
+  .num span { display: block; margin-top: 0.5rem; color: var(--muted); font-size: 0.92rem; }
+
+  .callout {
+    margin-top: 1.5rem;
+    border-left: 3px solid var(--gold);
+    padding: 0.2rem 0 0.2rem 1rem;
+    color: var(--muted);
+  }
+  .callout p { margin: 0; }
+
+  .money {
+    margin-top: 2.5rem;
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 1.4rem 1.3rem 1.5rem;
+  }
+  .money h3 {
+    font-family: var(--display);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 1.8rem;
+    margin: 0 0 0.35rem;
+  }
+  .money .sub { margin: 0 0 1.2rem; color: var(--muted); }
+  .bar-row { margin: 0.9rem 0; }
+  .bar-row header {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.92rem;
+    margin-bottom: 0.35rem;
+  }
+  .bar-row header b { font-variant-numeric: tabular-nums; }
+  .track {
+    height: 0.7rem;
+    background: #2a2a30;
+    overflow: hidden;
+  }
+  .track i {
+    display: block;
+    height: 100%;
+    width: var(--w);
+    background: linear-gradient(90deg, #8f1d16, var(--red));
+    transform-origin: left center;
+    animation: grow 1.1s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .track.gold i { background: linear-gradient(90deg, #8a6a2f, var(--gold)); }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .money footer {
+    margin-top: 1rem;
+    color: var(--faint);
+    font-size: 0.82rem;
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    padding-bottom: 0.4rem;
+    margin: 0.5rem 0 1.25rem;
+  }
+  .filters button {
+    flex: 0 0 auto;
+    background: transparent;
+    border: 1px solid var(--line-strong);
+    color: var(--muted);
+    padding: 0.45rem 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    cursor: pointer;
+  }
+  .filters button.is-on,
+  .filters button:hover {
+    color: #1a0504;
+    background: var(--ink);
+    border-color: var(--ink);
+  }
+  .rank-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: center;
+    color: var(--faint);
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .rank-meta button {
+    background: transparent;
+    border: 1px solid var(--line-strong);
+    padding: 0.4rem 0.65rem;
+    cursor: pointer;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    color: var(--ink);
+  }
+  .rank-meta button:hover { border-color: var(--red); color: var(--red-2); }
+
+  .faces {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.8rem;
+    margin-bottom: 1.4rem;
+  }
+  .face {
+    position: relative;
+    display: block;
+    text-decoration: none;
+    overflow: hidden;
+    background: #0c0c0e;
+    min-height: 22rem;
+    border: 1px solid var(--line);
+    transition: transform 0.35s ease, border-color 0.35s ease;
+  }
+  .face:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 42, 31, 0.8);
+  }
+  .face img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.08);
+    transition: transform 0.6s ease, filter 0.5s ease;
+    position: absolute;
+    inset: 0;
+  }
+  .face:hover img {
+    transform: scale(1.05);
+    filter: grayscale(0.15) contrast(1.04);
+  }
+  .face figcaption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 3.2rem 0.9rem 0.9rem;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.92) 55%);
+  }
+  .face .who {
+    display: block;
+    font-family: var(--display);
+    font-size: clamp(1.6rem, 2vw, 2.1rem);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    line-height: 0.95;
+  }
+  .face .role {
+    display: block;
+    margin-top: 0.3rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  .face .n {
+    position: absolute;
+    top: 0.7rem;
+    left: 0.7rem;
+    background: var(--red);
+    color: #1a0504;
+    font-family: var(--display);
+    font-size: 1.3rem;
+    padding: 0.1rem 0.4rem;
+    z-index: 1;
+  }
+
+  .dossier {
+    display: grid;
+    grid-template-columns: 5.2rem 1fr;
+    gap: 0.5rem 1.2rem;
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 1.2rem 1.15rem 1.25rem;
+    margin: 0 0 0.75rem;
+    transition: transform 0.35s cubic-bezier(.2,.7,.2,1), border-color 0.35s ease, background 0.35s ease;
+  }
+  .dossier.has-photo { grid-template-columns: 5.2rem 1fr 220px; }
+  .dossier:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255, 42, 31, 0.7);
+    background: #191316;
+    box-shadow: var(--shadow);
+  }
+  .rank {
+    font-family: var(--display);
+    font-size: 3rem;
+    line-height: 0.8;
+    color: var(--red);
+    letter-spacing: -0.03em;
+  }
+  .dossier h3 {
+    font-family: var(--display);
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    font-size: clamp(1.55rem, 2.4vw, 2.15rem);
+    line-height: 0.95;
+    margin: 0.15rem 0 0.45rem;
+  }
+  .pills { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.7rem; }
+  .pill {
+    border: 1px solid var(--line-strong);
+    color: var(--muted);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.18rem 0.45rem;
+  }
+  .dossier p { margin: 0 0 0.75rem; color: var(--muted); }
+  .dossier p strong { color: var(--ink); }
+  blockquote {
+    margin: 0 0 0.9rem;
+    padding: 0.15rem 0 0.15rem 0.85rem;
+    border-left: 2px solid var(--red);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    line-height: 1.4;
+  }
+  blockquote cite {
+    display: block;
+    margin-top: 0.35rem;
+    font-family: var(--sans);
+    font-style: normal;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .chips li {
+    background: #0d0d10;
+    border: 1px solid var(--line);
+    padding: 0.45rem 0.6rem;
+    min-width: 7rem;
+  }
+  .chips b {
+    display: block;
+    font-family: var(--display);
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .chips span {
+    display: block;
+    margin-top: 0.2rem;
+    color: var(--faint);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .mug {
+    position: relative;
+    overflow: hidden;
+    background: #000;
+    min-height: 240px;
+    align-self: stretch;
+  }
+  .mug img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    inset: 0;
+    filter: grayscale(1) contrast(1.08);
+    transition: transform 0.6s ease, filter 0.5s ease;
+  }
+  .dossier:hover .mug img {
+    transform: scale(1.06);
+    filter: grayscale(0.1) contrast(1.03);
+  }
+  .mug em {
+    position: absolute;
+    left: 0.5rem;
+    right: 0.5rem;
+    bottom: 0.45rem;
+    font-style: normal;
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #fff;
+    text-shadow: 0 1px 8px #000;
+    z-index: 1;
+  }
+
+  .ledger { display: flex; flex-direction: column; gap: 0.4rem; }
+  .row {
+    display: grid;
+    grid-template-columns: 3.2rem 1fr;
+    gap: 0.8rem;
+    padding: 0.85rem 0.9rem;
+    border: 1px solid var(--line);
+    background: var(--bg-2);
+    transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+  }
+  .row:hover {
+    border-color: rgba(255, 42, 31, 0.65);
+    background: #171114;
+    transform: translateX(3px);
+  }
+  .row .n {
+    font-family: var(--display);
+    font-size: 1.7rem;
+    color: var(--red);
+    line-height: 1;
+  }
+  .row h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    letter-spacing: 0.01em;
+  }
+  .row p { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.95rem; }
+  .src {
+    display: inline-block;
+    margin-top: 0.35rem;
+    color: var(--faint);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .method {
+    margin-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    padding-top: 0.8rem;
+  }
+  .method summary {
+    cursor: pointer;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+  }
+  .method p { color: var(--muted); max-width: 46rem; }
+
+  .watch {
+    margin-top: 1.2rem;
+    border: 1px dashed rgba(228, 177, 90, 0.45);
+    padding: 1.1rem 1.1rem 0.4rem;
+    background: rgba(228, 177, 90, 0.04);
+  }
+  .watch h3 {
+    font-family: var(--display);
+    text-transform: uppercase;
+    margin: 0 0 0.4rem;
+    font-size: 1.7rem;
+  }
+  .watch li { margin: 0 0 0.7rem; color: var(--muted); }
+  .watch strong { color: var(--ink); }
+
+  .cases { display: grid; gap: 1rem; }
+  .case {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 1.5rem;
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 1.3rem 1.2rem;
+    transition: border-color 0.3s ease;
+  }
+  .case:hover { border-color: rgba(255, 42, 31, 0.65); }
+  .case .idx {
+    font-family: var(--display);
+    color: var(--red);
+    letter-spacing: 0.14em;
+    font-size: 0.85rem;
+  }
+  .case h3 {
+    font-family: var(--display);
+    text-transform: uppercase;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    line-height: 0.92;
+    margin: 0.3rem 0 0.6rem;
+  }
+  .case .impact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem 1.2rem;
+    margin: 0.8rem 0 0;
+  }
+  .case .impact div b {
+    display: block;
+    font-family: var(--display);
+    font-size: 1.8rem;
+    line-height: 1;
+  }
+  .case .impact div span {
+    color: var(--faint);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .tl { list-style: none; margin: 0; padding: 0; }
+  .tl li {
+    display: grid;
+    grid-template-columns: 7.2rem 1fr;
+    gap: 0.8rem;
+    padding: 0.7rem 0;
+    border-top: 1px solid var(--line);
+  }
+  .tl li:first-child { border-top: 0; }
+  .tl time {
+    color: var(--gold);
+    font-family: var(--display);
+    letter-spacing: 0.06em;
+    font-size: 1.05rem;
+  }
+  .tl p { margin: 0; color: var(--muted); }
+
+  .table-wrap {
+    margin-top: 1.5rem;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+  }
+  table { width: 100%; border-collapse: collapse; min-width: 760px; font-size: 0.92rem; }
+  caption {
+    text-align: left;
+    padding: 0.9rem 0.9rem 0.4rem;
+    font-family: var(--display);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-size: 1.3rem;
+  }
+  th, td { text-align: left; padding: 0.65rem 0.75rem; border-top: 1px solid var(--line); vertical-align: top; }
+  th {
+    color: var(--faint);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  tbody tr:hover td { background: rgba(255, 42, 31, 0.06); }
+  td.numc { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .cost-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+  .cost-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 1.15rem 1.1rem 1.2rem;
+    min-height: 12rem;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+  }
+  .cost-card:hover { transform: translateY(-3px); border-color: rgba(255, 42, 31, 0.65); }
+  .cost-card h3 {
+    font-family: var(--display);
+    text-transform: uppercase;
+    font-size: 1.7rem;
+    margin: 0 0 0.45rem;
+    letter-spacing: 0.02em;
+  }
+  .cost-card p { margin: 0; color: var(--muted); }
+  .cost-card .big {
+    font-family: var(--display);
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    line-height: 0.9;
+    display: block;
+    margin-bottom: 0.55rem;
+  }
+
+  footer.site {
+    border-top: 1px solid var(--line);
+    padding: 3.5rem 0 2rem;
+    background: #070708;
+  }
+  .foot-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 2rem;
+  }
+  footer h2 { font-size: clamp(2.2rem, 5vw, 3.4rem); }
+  form { display: grid; gap: 0.7rem; }
+  label { display: grid; gap: 0.3rem; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  input, textarea {
+    background: #121214;
+    border: 1px solid var(--line-strong);
+    padding: 0.7rem 0.75rem;
+    outline: none;
+    width: 100%;
+  }
+  input:focus, textarea:focus { border-color: var(--red); }
+  textarea { min-height: 8rem; resize: vertical; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+  #form-status { min-height: 1.2rem; color: var(--gold); font-size: 0.9rem; margin: 0; }
+  .fine { color: var(--faint); font-size: 0.85rem; }
+  .sources { margin: 2rem 0 0; padding: 0; list-style: none; columns: 2; gap: 1.5rem; }
+  .sources li { break-inside: avoid; margin: 0 0 0.55rem; }
+  .sources a { color: var(--muted); text-underline-offset: 0.15em; }
+  .sources a:hover { color: var(--ink); }
+  .colophon {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.6rem 1.5rem;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    color: var(--faint);
+    font-size: 0.82rem;
+  }
+
+  .is-hidden { display: none !important; }
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+  }
+
+  :focus-visible {
+    outline: 2px solid #ffb4ae;
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 980px) {
+    .split, .case, .cost-grid, .foot-grid { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .dossier.has-photo { grid-template-columns: 4.2rem 1fr; }
+    .mug { grid-column: 1 / -1; min-height: 280px; position: relative; }
+    .sources { columns: 1; }
+  }
+  @media (max-width: 760px) {
+    .faces { grid-template-columns: 1fr; }
+    .face { min-height: 26rem; }
+  }
+  @media (max-width: 720px) {
+    .menu-btn { display: inline-flex; }
+    .nav-links {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: calc(100% + 0.6rem);
+      flex-direction: column;
+      gap: 0.8rem;
+      background: #121214;
+      border: 1px solid var(--line-strong);
+      padding: 0.9rem 1rem;
+      min-width: 12rem;
+    }
+    .nav-links.is-open { display: flex; }
+    .numbers { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .dossier { grid-template-columns: 3.4rem 1fr; padding: 1rem 0.85rem; }
+    .rank { font-size: 2.2rem; }
+    .tl li { grid-template-columns: 1fr; gap: 0.15rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+  @media print {
+    .site-header, .progress, .ticker, .hero-actions, .filters, form, .menu-btn { display: none !important; }
+    body { background: #fff; color: #111; }
+    .dossier, .case, .cost-card, .stat, .num { break-inside: avoid; }
+  }
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+
+<header class="site-header">
+  <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">C</span> CEQA Offenders</a>
+  <nav class="nav" aria-label="Page">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <div class="nav-links" id="nav-links">
+      <a href="#problem">The record</a>
+      <a href="#ranking">Ranking</a>
+      <a href="#cases">Cases</a>
+      <a href="#cost">The cost</a>
+      <a href="#tip">Tip line</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <header class="hero">
+    <div class="wrap">
+      <p class="kicker">The California Delay Ledger <span>Public ranking · December 2026</span></p>
+      <h1>CEQA <em>Offenders</em></h1>
+      <p class="lede">The people and groups using CEQA to delay and kill housing in California.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#ranking">Open the ranking</a>
+        <a class="btn btn-ghost" href="#problem">See the record</a>
+      </div>
+      <div class="stats">
+        <article class="stat">
+          <b data-count="47999">47,999</b>
+          <span>Housing units challenged by CEQA lawsuits in 2020.</span>
+          <small>Holland &amp; Knight</small>
+        </article>
+        <article class="stat">
+          <b data-count="3.4" data-decimals="1">3.4</b>
+          <span>Average years of delay across 12 Los Angeles cases.</span>
+          <small>LA CEQA Litigation Atlas</small>
+        </article>
+        <article class="stat">
+          <b data-count="88.5" data-prefix="$" data-suffix="M" data-decimals="1">$88.5M</b>
+          <span>Paid to two CEQA law firms by unions and allied groups, 2011–2025.</span>
+          <small>Form 990 &amp; LM-2 compilation</small>
+        </article>
+        <article class="stat">
+          <b data-count="315.7" data-prefix="$" data-suffix="M" data-decimals="1">$315.7M</b>
+          <span>Estimated carrying cost on 11 quantified Los Angeles delays.</span>
+          <small>LA CEQA Litigation Atlas</small>
+        </article>
+      </div>
+    </div>
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>Adams Broadwell</span><span>Lozeau Drury</span><span>Cory Briggs</span><span>UNITE HERE Local 11</span><span>SAFER</span><span>CREED LA</span><span>HELP</span><span>IBEW Local 11</span><span>Save Berkeley’s Neighborhoods</span><span>Studio City Residents</span><span>Stop the Millennium</span><span>Sunset &amp; Vine Neighbors</span>
+        <span>Adams Broadwell</span><span>Lozeau Drury</span><span>Cory Briggs</span><span>UNITE HERE Local 11</span><span>SAFER</span><span>CREED LA</span><span>HELP</span><span>IBEW Local 11</span><span>Save Berkeley’s Neighborhoods</span><span>Studio City Residents</span><span>Stop the Millennium</span><span>Sunset &amp; Vine Neighbors</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" id="problem">
+    <div class="wrap split">
+      <div class="prose">
+        <p class="eyebrow">The problem</p>
+        <h2>The lawsuit is the delay.</h2>
+        <p>The California Environmental Quality Act was written to disclose environmental harm before a project is built. It does not require the personal stake that federal environmental law requires. Anyone can sue. Filing is cheap. Waiting is not.</p>
+        <p>A small set of law firms, construction-trade fronts, and neighborhood associations has learned the leverage. They file late appeals, demand public records, and object — often on diesel exhaust, noise, or a view. In case after case, the appeal comes off the calendar when a project labor agreement is signed, a private “agreement resolving issues” is executed, or the housing is simply cut.</p>
+        <p>They rarely need a courtroom win. In the Los Angeles atlas of 12 cases, <strong>17,076 of 18,739 challenged units were approved anyway</strong>. The price was a 3.4-year average wait, an estimated $315.7 million in carrying costs, and <strong>1,525 homes lost outright</strong>.</p>
+        <div class="callout">
+          <p>Defenders cite a Rose Foundation count: suits touched 0.7 percent of CEQA reviews in 2013–2015, and 1.9 percent — 508 suits — in 2019–2021. About 40 percent of tracked exemptions are routine repairs to existing buildings, which pads that denominator. The lawsuits land on something else. In Los Angeles, 98 percent of CEQA suits targeted infill. Statewide in 2020, they challenged 47,999 homes, against a recent average of 110,784 homes built a year. From 2019 to 2021, suits also challenged housing plans covering more than a million units.</p>
+        </div>
+      </div>
+      <div>
+        <div class="numbers">
+          <article class="num">
+            <b data-count="200" data-prefix="~">~200</b>
+            <span>CEQA lawsuits filed in California superior courts each year. The Little Hoover Commission corroborated the count in 2024.</span>
+          </article>
+          <article class="num">
+            <b>98%</b>
+            <span>of Los Angeles CEQA lawsuits targeted infill development, not sprawl.</span>
+          </article>
+          <article class="num">
+            <b data-count="1525">1,525</b>
+            <span>Los Angeles homes in the atlas that were erased. Studio City’s lodge became retail. Hollywood Center’s EIR was vacated.</span>
+          </article>
+          <article class="num">
+            <b>91%</b>
+            <span>of the atlas’s challenged units were approved in the end. The weapon is the wait, not the verdict.</span>
+          </article>
+        </div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="money">
+        <h3>Follow the money</h3>
+        <p class="sub">Two firms received $88,491,386 from California building-trades unions, labor-management cooperation committees, and allied nonprofits between 2011 and 2025. The figures come from an October 2026 compilation of IRS Form 990 and U.S. Department of Labor LM-2 filings. They are not a fresh audit of the raw XML.</p>
+        <div class="bar-row">
+          <header><span>Adams Broadwell Joseph &amp; Cardozo</span><b>$69,296,967</b></header>
+          <div class="track" style="--w:78%"><i></i></div>
+        </div>
+        <div class="bar-row">
+          <header><span>Lozeau Drury LLP</span><b>$19,194,419</b></header>
+          <div class="track gold" style="--w:22%"><i></i></div>
+        </div>
+        <footer>Adams Broadwell’s total is $68,823,543 from labor organizations and cooperation committees plus $473,424 from 501(c)(4) groups. Lozeau Drury’s total is entirely from labor organizations and cooperation committees. Clients in the public record include SAFER, CREED LA, CURE, and a family of “Residents for Responsible Development” groups.</footer>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="ranking" style="padding-top:0">
+    <div class="wrap-wide">
+      <div class="section-h">
+        <p class="eyebrow">Hall of shame</p>
+        <h2>The ranking.</h2>
+        <p class="deck">Thirty-five named law firms, unions, fronts, and neighborhood groups, plus two lawsuits whose plaintiffs were never named in the published summary. Ordered by homes in the crosshairs, years of delay, estimated cost, and whether the record shows a motive other than the environment.</p>
+      </div>
+
+      <div class="rank-meta">
+        <span data-count-label>37 entries</span>
+        <button type="button" data-copy>Copy the top 10</button>
+      </div>
+      <div class="filters" role="toolbar" aria-label="Filter the ranking">
+        <button type="button" data-filter="all" class="is-on" aria-pressed="true">All</button>
+        <button type="button" data-filter="firm" aria-pressed="false">Law firms</button>
+        <button type="button" data-filter="union" aria-pressed="false">Unions</button>
+        <button type="button" data-filter="front" aria-pressed="false">Front groups</button>
+        <button type="button" data-filter="neighborhood" aria-pressed="false">Neighborhoods</button>
+        <button type="button" data-filter="shell" aria-pressed="false">Shells</button>
+      </div>
+
+      <div class="faces">
+        <a class="face" href="#abjc">
+          <span class="n">01</span>
+          <img src="images/marc-joseph.jpg" width="640" height="640" alt="Marc D. Joseph, counsel at Adams Broadwell Joseph and Cardozo">
+          <figcaption>
+            <span class="who">Marc D. Joseph</span>
+            <span class="role">Named counsel, Adams Broadwell Joseph &amp; Cardozo</span>
+          </figcaption>
+        </a>
+        <a class="face" href="#lozeau">
+          <span class="n">02</span>
+          <img src="images/richard-drury.jpg" width="800" height="838" alt="Richard T. Drury, founding partner of Lozeau Drury LLP" style="object-position:center 20%">
+          <figcaption>
+            <span class="who">Richard T. Drury</span>
+            <span class="role">Founding partner, Lozeau Drury LLP</span>
+          </figcaption>
+        </a>
+        <a class="face" href="#briggs">
+          <span class="n">03</span>
+          <img src="images/cory-briggs.jpg" width="640" height="760" alt="Cory J. Briggs of Briggs Law Corporation" style="object-position:center 18%">
+          <figcaption>
+            <span class="who">Cory J. Briggs</span>
+            <span class="role">Briggs Law Corporation, San Diego</span>
+          </figcaption>
+        </a>
+      </div>
+      <p class="fine" style="margin-top:-0.4rem">Photographs are headshots published by their own firms. Neighborhood associations in this record do not name an officer, so they are not given a face.</p>
+
+      <article class="dossier has-photo" id="abjc" data-cat="firm">
+        <div class="rank">01</div>
+        <div>
+          <div class="pills"><span class="pill">Law firm</span><span class="pill">Statewide</span></div>
+          <h3>Adams Broadwell Joseph &amp; Cardozo</h3>
+          <p>The largest documented recipient of union CEQA money. From 2011 through 2025 the firm was paid <strong>$69,296,967</strong>: $68,823,543 from labor organizations and labor-management committees, and $473,424 from 501(c)(4) groups. Marc D. Joseph, pictured, is named as counsel in the firm’s public appellate filings. His firm biography says he has represented construction unions in CEQA proceedings and negotiated more than 200 project labor agreements.</p>
+          <p>The clients are a rotating cast of local-sounding coalitions: CREED LA, CURE, SAFER, CARE CA, and “Residents for Responsible Development” groups in Oakland, the East Bay, San Jose, Silicon Valley, and Santa Clara. The recorded sequence is a public-records request, objections on diesel exhaust and noise, then an appeal withdrawn after an “Agreement with Developer Resolving Issues.”</p>
+          <blockquote>
+            Planning staff wrote that the firm’s diesel and noise claims used “inappropriate methodology and thresholds” and raised “no new substantiated claims.”
+            <cite>Los Angeles City Clerk files CF-23-1150 and CF-23-1151 · 8th, Grand &amp; Hope</cite>
+          </blockquote>
+          <ul class="chips">
+            <li><b>$69.3M</b><span>Reported payments</span></li>
+            <li><b>2011–25</b><span>Form 990 &amp; LM-2</span></li>
+            <li><b>8 cities</b><span>Documented targets</span></li>
+          </ul>
+          <p class="src">Targets include 8th, Grand &amp; Hope and 212–220 S. Spring St., Los Angeles; 0 Seely Ave. and 199 Bassett St. (Aviato), San Jose; 24th &amp; Harrison, 88 Grand Ave., and 226 13th St., Oakland; 45 Buckingham Dr., Santa Clara.</p>
+        </div>
+        <div class="mug">
+          <img src="images/marc-joseph.jpg" width="640" height="640" alt="" style="object-position:center 20%">
+          <em>Marc D. Joseph</em>
+        </div>
+      </article>
+
+      <article class="dossier has-photo" id="lozeau" data-cat="firm">
+        <div class="rank">02</div>
+        <div>
+          <div class="pills"><span class="pill">Law firm</span><span class="pill">Statewide</span></div>
+          <h3>Lozeau Drury LLP</h3>
+          <p>The second clearinghouse. The same disclosure compilation reports <strong>$19,194,419</strong> paid to the firm by labor organizations and labor-management committees from 2011 through 2025, and nothing from 501(c)(4) groups. Founding partner Richard T. Drury, pictured, appears in published CEQA appellate opinions. Confirmed clients include SAFER and LIUNA Locals 270 and 783.</p>
+          <p>The firm’s pattern in Los Angeles is a late appeal to the Area Planning Commission or the City Council against infill projects that already have a full environmental impact report.</p>
+          <blockquote>
+            On 8th, Grand &amp; Hope, planning staff rejected SAFER and Lozeau Drury’s appeal points as “inaccurate and in conflict with CEQA,” and found “no substantial evidence” that the draft EIR was inadequate.
+            <cite>VTT-74876-CN · Los Angeles Department of City Planning</cite>
+          </blockquote>
+          <ul class="chips">
+            <li><b>$19.2M</b><span>Reported payments</span></li>
+            <li><b>$0</b><span>From 501(c)(4)s</span></li>
+            <li><b>SAFER</b><span>Lead client</span></li>
+          </ul>
+          <p class="src">Tracked targets include 3rd &amp; Fairfax, 5th &amp; Hill, and 8th, Grand &amp; Hope in Los Angeles, plus filings in Gardena, Banning, and the CapRock distribution project.</p>
+        </div>
+        <div class="mug">
+          <img src="images/richard-drury.jpg" width="800" height="838" alt="" style="object-position:center 20%">
+          <em>Richard T. Drury</em>
+        </div>
+      </article>
+
+      <article class="dossier has-photo" id="briggs" data-cat="firm">
+        <div class="rank">03</div>
+        <div>
+          <div class="pills"><span class="pill">Attorney</span><span class="pill">San Diego &amp; Inland Empire</span></div>
+          <h3>Cory Briggs &amp; Briggs Law Corp.</h3>
+          <p>A different business. Investigative reporting by inewsource found Briggs registered and shared an office with <strong>more than 30 nonprofits</strong>, almost all of them represented in court by his firm, including CREED-21 and San Diegans for Open Government. State and federal filings indicated most of those groups did not exist outside litigation. Relatives sat on the boards of at least 10 of them. A firm vice president also worked as a biologist for Helix Environmental Planning, a CEQA consultant to the City of San Diego. After that conflict surfaced, Helix refunded <strong>$143,000</strong> to the city.</p>
+          <blockquote>
+            A unanimous Fourth District panel denied the firm more than $258,000 in fees against San Diego. Justice Huffman wrote of “clearly unethical and possibly criminal conduct.”
+            <cite>Court of Appeal, September 2016 · fee order, as reported by inewsource</cite>
+          </blockquote>
+          <p>In <em>CREED-21 v. City of Wildomar</em> (2017) 18 Cal.App.5th 690, Briggs defied an order to produce a single CREED-21 member for deposition. Terminating sanctions followed. The California Supreme Court left them in place. San Diegans for Open Government’s suit against inewsource, KPBS, and San Diego State was dismissed after the superior court found it was prompted by the reporting.</p>
+          <ul class="chips">
+            <li><b>30+</b><span>Co-located nonprofits</span></li>
+            <li><b>$258k+</b><span>Fees denied</span></li>
+            <li><b>2017</b><span>Terminating sanctions</span></li>
+          </ul>
+          <p class="src">This rank is for the shell-and-fee record, not a counted total of lost homes. Targets in the public file include municipal leases, a Wildomar Walmart, and public agencies.</p>
+        </div>
+        <div class="mug">
+          <img src="images/cory-briggs.jpg" width="640" height="760" alt="" style="object-position:center 15%">
+          <em>Cory J. Briggs</em>
+        </div>
+      </article>
+
+      <article class="dossier" id="help" data-cat="neighborhood">
+        <div class="rank">04</div>
+        <div>
+          <div class="pills"><span class="pill">Neighborhood group</span><span class="pill">Hollywood</span></div>
+          <h3>Hollywoodians Encouraging Logical Planning</h3>
+          <p>HELP challenged the Hollywood Community Plan update and froze zoning capacity for <strong>14,000 homes</strong> — 74.7 percent of every unit in the Los Angeles atlas. The observed delay was eight years. The estimated carrying cost was <strong>$110 million</strong>. The plan was re-adopted with a revised environmental impact report in 2024. No officer roster is printed in the case summary used here.</p>
+          <ul class="chips">
+            <li><b>14,000</b><span>Units frozen</span></li>
+            <li><b>8 years</b><span>Observed delay</span></li>
+            <li><b>$110M</b><span>Est. carrying cost</span></li>
+          </ul>
+          <p class="src">LA CEQA Litigation Atlas · Primary Design Co.</p>
+        </div>
+      </article>
+
+      <article class="dossier" id="unite" data-cat="union">
+        <div class="rank">05</div>
+        <div>
+          <div class="pills"><span class="pill">Labor union</span><span class="pill">Hollywood</span></div>
+          <h3>UNITE HERE Local 11</h3>
+          <p>The union sued the Crossroads Hollywood mixed-use project in 2018 and, on the Los Angeles atlas’s account, set the modern pattern: delay the housing, then settle once a project labor agreement and wage terms are in hand. <strong>950 units</strong> waited five years. Estimated carrying cost: <strong>$42 million</strong>.</p>
+          <ul class="chips">
+            <li><b>950</b><span>Units delayed</span></li>
+            <li><b>5 years</b><span>Observed delay</span></li>
+            <li><b>$42M</b><span>Est. carrying cost</span></li>
+          </ul>
+          <p class="src">LA CEQA Litigation Atlas · settled with a PLA and wage covenants</p>
+        </div>
+      </article>
+
+      <article class="dossier" id="safer" data-cat="front">
+        <div class="rank">06</div>
+        <div>
+          <div class="pills"><span class="pill">Union front</span><span class="pill">Multi-region</span></div>
+          <h3>Supporters Alliance for Environmental Responsibility</h3>
+          <p>SAFER is the name on the caption. Lozeau Drury and Adams Broadwell are the lawyers, used interchangeably. Documented filings hit 3rd &amp; Fairfax (appeals from 2019 to 2022), 5th &amp; Hill (2022–2023), 8th, Grand &amp; Hope (2023–2024), 55 N. La Cienega Boulevard, and 212–220 S. Spring Street. In Banning, a SAFER appeal was withdrawn on January 18, 2022. A full unit count across every filing is not in this record. Los Angeles planning staff called the group’s points on 8th, Grand &amp; Hope inaccurate and in conflict with CEQA.</p>
+          <ul class="chips">
+            <li><b>2 firms</b><span>Counsel of record</span></li>
+            <li><b>2022</b><span>Banning withdrawal</span></li>
+            <li><b>5+</b><span>Named L.A. targets</span></li>
+          </ul>
+          <p class="src">City appeal files · Daily Journal coverage of a union-linked Los Angeles apartment suit</p>
+        </div>
+      </article>
+
+      <article class="dossier" id="creed" data-cat="front">
+        <div class="rank">07</div>
+        <div>
+          <div class="pills"><span class="pill">Union front</span><span class="pill">Los Angeles</span></div>
+          <h3>CREED LA</h3>
+          <p>The Coalition for Responsible Equitable Economic Development Los Angeles appealed 8th, Grand &amp; Hope from 2022 through 2024 and 212–220 S. Spring Street. Counsel was Adams Broadwell, with Aidan P. Marshall also named on 2023 filings. City planning staff repeatedly dismissed the group’s diesel and noise objections on 8th, Grand &amp; Hope as unsubstantiated.</p>
+          <ul class="chips">
+            <li><b>ABJC</b><span>Counsel</span></li>
+            <li><b>2022–24</b><span>Grand &amp; Hope appeals</span></li>
+            <li><b>0</b><span>New claims staff accepted</span></li>
+          </ul>
+          <p class="src">Los Angeles planning staff reports · council files on 8th, Grand &amp; Hope</p>
+        </div>
+      </article>
+
+      <article class="dossier" id="millennium" data-cat="neighborhood">
+        <div class="rank">08</div>
+        <div>
+          <div class="pills"><span class="pill">View-shed litigant</span><span class="pill">Hollywood</span></div>
+          <h3>Stop the Millennium Hollywood</h3>
+          <p>The group challenged the Hollywood Center towers in 2020. <strong>1,005 homes</strong>. A six-year delay. An estimated <strong>$60 million</strong> in carrying costs. Disputed traces of the Hollywood Fault were used to vacate the project’s environmental impact report. The case was still active in 2026.</p>
+          <ul class="chips">
+            <li><b>1,005</b><span>Units targeted</span></li>
+            <li><b>6 years</b><span>Observed delay</span></li>
+            <li><b>$60M</b><span>Est. carrying cost</span></li>
+          </ul>
+          <p class="src">LA CEQA Litigation Atlas · EIR vacated, litigation open as of 2026</p>
+        </div>
+      </article>
+
+      <article class="dossier" id="berkeley" data-cat="neighborhood">
+        <div class="rank">09</div>
+        <div>
+          <div class="pills"><span class="pill">Neighborhood group</span><span class="pill">Berkeley</span></div>
+          <h3>Save Berkeley’s Neighborhoods</h3>
+          <p>In <em>Save Berkeley’s Neighborhoods v. Regents of the University of California</em> (Docket A157551, decided June 25, 2020), the group won a precedent that a public university’s enrollment growth needs CEQA mitigation, and that student noise counts as an environmental impact. The Los Angeles atlas marks a two-year delay on the enrollment case. The Legislature answered with AB 1307 in 2023 — students are not noise — and the California Supreme Court later reinforced that fix.</p>
+          <p>A separate People’s Park student-housing fight, whose plaintiff is <strong>not confirmed in this ledger</strong>, is reported at three years and an $88 million cost increase. It is not charged to this group here.</p>
+          <ul class="chips">
+            <li><b>A157551</b><span>Appellate docket</span></li>
+            <li><b>2023</b><span>AB 1307 reversal</span></li>
+            <li><b>2 years</b><span>Atlas delay mark</span></li>
+          </ul>
+          <p class="src">Court of Appeal · AB 1307 (2023) · LA CEQA Litigation Atlas</p>
+        </div>
+      </article>
+
+      <article class="dossier" id="ibew" data-cat="union">
+        <div class="rank">10</div>
+        <div>
+          <div class="pills"><span class="pill">Labor union</span><span class="pill">Westlake, Los Angeles</span></div>
+          <h3>IBEW Local 11</h3>
+          <p>The local sued 1850 Wilshire Boulevard, a 2023 project inside a Transit Oriented Communities tier-3 corridor. <strong>696 homes</strong> waited two years. Estimated carrying cost: <strong>$14 million</strong>. The case settled with a project labor agreement that raised construction cost by <strong>8 percent per door</strong>.</p>
+          <ul class="chips">
+            <li><b>696</b><span>Units delayed</span></li>
+            <li><b>2 years</b><span>Observed delay</span></li>
+            <li><b>+8%</b><span>Cost per door after PLA</span></li>
+          </ul>
+          <p class="src">LA CEQA Litigation Atlas</p>
+        </div>
+      </article>
+
+      <h3 class="eyebrow" style="margin:2rem 0 0.8rem">Ranks 11–37</h3>
+      <div class="ledger">
+        <article class="row" data-cat="neighborhood">
+          <div class="n">11</div>
+          <div>
+            <h3>Studio City Residents Association</h3>
+            <p>Sportsmen’s Lodge, 2020. A 520-unit project was cut to zero homes and rebuilt as retail. Four-year delay. $30 million estimated carrying cost.</p>
+            <span class="src">LA CEQA Litigation Atlas</span>
+          </div>
+        </article>
+        <article class="row" data-cat="shell">
+          <div class="n">12</div>
+          <div>
+            <h3>Coalition for Responsible Development</h3>
+            <p>1850 Industrial Street, Arts District, 2019. 472 units, a three-year delay, and $11 million in estimated cost. The coalition was formed weeks before the suit and dissolved after a settlement that included affordability commitments.</p>
+            <span class="src">LA CEQA Litigation Atlas</span>
+          </div>
+        </article>
+        <article class="row" data-cat="front">
+          <div class="n">13</div>
+          <div>
+            <h3>California Unions for Reliable Energy (CURE)</h3>
+            <p>Also known as Santa Clara Citizens for Sensible Industry and Citizens for Responsible Industry. An Adams Broadwell client aimed at energy and industrial facilities.</p>
+            <span class="src">2014–2026 union CEQA appeal registry</span>
+          </div>
+        </article>
+        <article class="row" data-cat="front">
+          <div class="n">14</div>
+          <div>
+            <h3>Oakland Residents for Responsible Development</h3>
+            <p>Also called East Bay Residents for Responsible Development. Adams Broadwell client on 24th &amp; Harrison, 88 Grand, and 226 13th Street, with a documented appeal withdrawal.</p>
+            <span class="src">City appeal files · union CEQA registry</span>
+          </div>
+        </article>
+        <article class="row" data-cat="front">
+          <div class="n">15</div>
+          <div>
+            <h3>Silicon Valley Residents for Responsible Development</h3>
+            <p>Adams Broadwell client. Serial public-records requests and CEQA notices against the 0 Seely Avenue mixed-use project, January through May 2024.</p>
+            <span class="src">Union CEQA appeal registry</span>
+          </div>
+        </article>
+        <article class="row" data-cat="front">
+          <div class="n">16</div>
+          <div>
+            <h3>San Jose Residents for Responsible Development</h3>
+            <p>Adams Broadwell client. Appealed the vesting tentative map for 199 Bassett Street, the Aviato project.</p>
+            <span class="src">Union CEQA appeal registry</span>
+          </div>
+        </article>
+        <article class="row" data-cat="front">
+          <div class="n">17</div>
+          <div>
+            <h3>Santa Clara Residents for Responsible Development</h3>
+            <p>Adams Broadwell client on 45 Buckingham Drive. The appeal ended in an “Agreement with Developer Resolving Issues.”</p>
+            <span class="src">Union CEQA appeal registry</span>
+          </div>
+        </article>
+        <article class="row" data-cat="front">
+          <div class="n">18</div>
+          <div>
+            <h3>Californians Allied for a Responsible Economy (CARE CA)</h3>
+            <p>Adams Broadwell client on the 1M Warehouse project in 2023. Same ending: an agreement with the developer, and the appeal withdrawn.</p>
+            <span class="src">Union CEQA appeal registry</span>
+          </div>
+        </article>
+        <article class="row" data-cat="firm">
+          <div class="n">19</div>
+          <div>
+            <h3>Mitchell M. Tsai, Attorney at Law</h3>
+            <p>One of four core firms in the 2014–2026 construction-union CEQA record, alongside Adams Broadwell, Lozeau Drury, and Wittwer Parkin. A dollar total for this office is not in the two-firm compilation.</p>
+            <span class="src">Union CEQA appeal registry · LM-2 breakout not yet pulled</span>
+          </div>
+        </article>
+        <article class="row" data-cat="firm">
+          <div class="n">20</div>
+          <div>
+            <h3>Wittwer Parkin</h3>
+            <p>The fourth core firm in that same record, active on the Central Coast and statewide. Payment totals are not in the two-firm compilation used above.</p>
+            <span class="src">Union CEQA appeal registry</span>
+          </div>
+        </article>
+        <article class="row" data-cat="neighborhood">
+          <div class="n">21</div>
+          <div>
+            <h3>Sunset &amp; Vine Neighbors</h3>
+            <p>Challenged 6400 Sunset, a 369-unit, 100 percent affordable project under Executive Directive 1, in 2024. The delay was half a year and the estimated cost $1.4 million. The exemption held under ED1 and AB 1633.</p>
+            <span class="src">LA CEQA Litigation Atlas</span>
+          </div>
+        </article>
+        <article class="row" data-cat="neighborhood">
+          <div class="n">22</div>
+          <div>
+            <h3>Concerned Lake Balboa Neighbors</h3>
+            <p>Challenged a 360-unit infill project using SB 35 streamlining in 2022. One and a half years, $2.1 million estimated. The streamlining was upheld.</p>
+            <span class="src">LA CEQA Litigation Atlas</span>
+          </div>
+        </article>
+        <article class="row" data-cat="neighborhood">
+          <div class="n">23</div>
+          <div>
+            <h3>Save Sunset Boulevard</h3>
+            <p>8150 Sunset Boulevard, 229 units, challenged in 2017. Four years, $18 million estimated. The city redid the EIR. The project was approved on the second pass.</p>
+            <span class="src">LA CEQA Litigation Atlas</span>
+          </div>
+        </article>
+        <article class="row" data-cat="neighborhood">
+          <div class="n">24</div>
+          <div>
+            <h3>Television City coalition</h3>
+            <p>Described in the Los Angeles ledger as a Neighbors for Smart Rail–style coalition. It challenged the commercial expansion at 333 S. La Cienega in 2019. No housing units. Three years, $24 million estimated. Still in litigation in 2026. A single incorporated name is not given.</p>
+            <span class="src">LA CEQA Litigation Atlas · city planning file</span>
+          </div>
+        </article>
+        <article class="row" data-cat="shell">
+          <div class="n">25</div>
+          <div>
+            <h3>CREED-21</h3>
+            <p>A Cory Briggs vehicle. Sanctioned and dismissed in the Wildomar case in 2017 after the group refused to produce a member.</p>
+            <span class="src">CREED-21 v. City of Wildomar (2017) 18 Cal.App.5th 690</span>
+          </div>
+        </article>
+        <article class="row" data-cat="shell">
+          <div class="n">26</div>
+          <div>
+            <h3>San Diegans for Open Government</h3>
+            <p>Another Briggs vehicle, central to the fee denial of more than $258,000. Its suit against inewsource, KPBS, and San Diego State was dismissed as retaliation for the investigation, in the superior court’s finding.</p>
+            <span class="src">Court of Appeal fee order · inewsource</span>
+          </div>
+        </article>
+        <article class="row" data-cat="front">
+          <div class="n">27</div>
+          <div>
+            <h3>Golden State Environmental Justice Alliance</h3>
+            <p>Appears beside SAFER and Lozeau Drury on CEQAnet notices and on comment lists in Gardena and Apple Valley. A full litigation-motive audit is still open. Listed because the name recurs, not because a settlement pattern is proven here.</p>
+            <span class="src">CEQAnet · municipal notice files</span>
+          </div>
+        </article>
+        <article class="row" data-cat="front">
+          <div class="n">28</div>
+          <div>
+            <h3>Safe Fuel and Energy Resources California</h3>
+            <p>A union front in the 2014–2026 registry. Not the same organization as SAFER, the Supporters Alliance, at rank 6.</p>
+            <span class="src">Union CEQA appeal registry</span>
+          </div>
+        </article>
+        <article class="row" data-cat="front">
+          <div class="n">29</div>
+          <div>
+            <h3>Sacramento Residents for Responsible Development</h3>
+            <p>Named as a union front in the same 2014–2026 registry. Project-level outcomes are not extracted in this edition.</p>
+            <span class="src">Union CEQA appeal registry</span>
+          </div>
+        </article>
+        <article class="row" data-cat="union">
+          <div class="n">30</div>
+          <div>
+            <h3>LIUNA Local 270</h3>
+            <p>A documented Lozeau Drury client using CEQA suits in Silicon Valley and South Bay development fights.</p>
+            <span class="src">Silicon Valley Voice · union CEQA registry</span>
+          </div>
+        </article>
+        <article class="row" data-cat="union">
+          <div class="n">31</div>
+          <div>
+            <h3>LIUNA Local 783</h3>
+            <p>A documented Lozeau Drury client on the CapRock distribution project in the Inland Empire.</p>
+            <span class="src">Union CEQA registry</span>
+          </div>
+        </article>
+        <article class="row" data-cat="union">
+          <div class="n">32</div>
+          <div>
+            <h3>LIUNA Locals 652, 300, 185, and 261</h3>
+            <p>Tracked across 2014–2026 union CEQA filings in Southern and Northern California. Individual project outcomes are not itemized here.</p>
+            <span class="src">Union CEQA appeal registry</span>
+          </div>
+        </article>
+        <article class="row" data-cat="union">
+          <div class="n">33</div>
+          <div>
+            <h3>Carpenters Local 405 and regional councils</h3>
+            <p>Southwest, Western States, and Southwest Mountain States councils, tracked across the same 2014–2026 filings.</p>
+            <span class="src">Union CEQA appeal registry</span>
+          </div>
+        </article>
+        <article class="row" data-cat="union">
+          <div class="n">34</div>
+          <div>
+            <h3>State Building &amp; Construction Trades Council of California</h3>
+            <p>The statewide umbrella for the building trades and a lead opponent of Proposition 45, the 2026 environmental-review measure. Its own legal payments are not broken out inside the $88.5 million two-firm total.</p>
+            <span class="src">Proposition 45 voter materials · disbursement audit still open</span>
+          </div>
+        </article>
+        <article class="row" data-cat="other">
+          <div class="n">35</div>
+          <div>
+            <h3>AIDS Healthcare Foundation</h3>
+            <p><em>AIDS Healthcare Foundation v. City of Los Angeles</em> is a Second District CEQA appeal noted in Latham &amp; Watkins’s 2021 year in review. A housing-unit count for the case is not in this record, so none is stated.</p>
+            <span class="src">Latham &amp; Watkins, 2021 CEQA review</span>
+          </div>
+        </article>
+        <article class="row" data-cat="other">
+          <div class="n">36</div>
+          <div>
+            <h3>Unnamed USC student-housing landlord</h3>
+            <p>A competing landlord sued USC’s University Gateway project. More than 1,600 beds, about two years, and $56 million added before settlement. The plaintiff’s name is not in the published case summary, so it is not invented here.</p>
+            <span class="src">Yes on Proposition 45 case study, October 2026</span>
+          </div>
+        </article>
+        <article class="row" data-cat="other">
+          <div class="n">37</div>
+          <div>
+            <h3>Unnamed Reseda Boulevard litigant</h3>
+            <p>An individual, without a lawyer, sued a 138-unit Transit Oriented Communities project in 2021. Two years, $3.2 million estimated. Dismissed for lack of standing. The name is not in the atlas summary, and a repeat-filer check is not done.</p>
+            <span class="src">LA CEQA Litigation Atlas</span>
+          </div>
+        </article>
+      </div>
+
+      <aside class="watch">
+        <p class="eyebrow">Held out of the numbered list</p>
+        <h3>Expensive, and still unnamed</h3>
+        <p>These delays are in published case studies. The petitioner’s name is not. They are not ranked as people.</p>
+        <ul>
+          <li><strong>Liberty Lane Veterans Apartments, Redlands.</strong> A 100 percent affordable project for veterans. Six years. The project was killed. Reported cost increase: $21 million, about $262,500 a home.</li>
+          <li><strong>A Marin County housing project.</strong> Ended after 48 years. No unit count is stated in the summary.</li>
+          <li><strong>UC Berkeley People’s Park student housing.</strong> Three years. A reported $88 million increase, about $80,000 a home. Not attributed to Save Berkeley’s Neighborhoods in this ledger.</li>
+          <li><strong>LA Metro Southeast Gateway line.</strong> Seven years. $4.9 billion added.</li>
+          <li><strong>Sites Reservoir.</strong> Nine or more years. $2.9 billion added.</li>
+        </ul>
+        <p class="fine">The same compilations also flag delays at UCSF Parnassus Heights, a CalFire vegetation-treatment program, Portola Middle School, Sunrise Powerlink, and the Estrella substation. Plaintiff names, and several of the dollar figures, are not clean enough to print.</p>
+      </aside>
+
+      <details class="method">
+        <summary>How this order was built</summary>
+        <p>The order follows documented severity: homes exposed, years of delay, estimated cost, the scale of the legal operation, and whether the file shows an outcome other than environmental mitigation — a labor agreement, a shell that dissolved, a fee order, a sanction, or a project cut to zero homes. It is not a hidden score.</p>
+        <p>Carrying costs are estimates from the Los Angeles CEQA Litigation Atlas, not invoices. The $88.5 million is an October 2026 compilation of Form 990 and LM-2 disclosures, not a re-audit of the raw filings. Where a rank rests only on the 2014–2026 administrative-appeal registry, the card says so. Where a plaintiff was never named, the case sits in the box above and is not given a face or a number.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="section" id="cases">
+    <div class="wrap">
+      <div class="section-h">
+        <p class="eyebrow">Case studies</p>
+        <h2>Three projects. Three endings.</h2>
+        <p class="deck">A plan frozen, a building emptied of homes, and a lawsuit that ended when the labor contract was signed. Years below are the ones in the public case ledger. Months are not invented.</p>
+      </div>
+      <div class="cases">
+        <article class="case">
+          <div>
+            <div class="idx">Case 01 · Plan freeze</div>
+            <h3>Hollywood Community Plan</h3>
+            <p>Hollywoodians Encouraging Logical Planning challenged the community-plan update. The capacity on the table was 14,000 homes, three quarters of every unit in the Los Angeles atlas. The plan eventually came back. The years did not.</p>
+            <div class="impact">
+              <div><b>14,000</b><span>Homes frozen</span></div>
+              <div><b>8 yrs</b><span>Observed delay</span></div>
+              <div><b>$110M</b><span>Est. carrying cost</span></div>
+            </div>
+          </div>
+          <ol class="tl">
+            <li><time>The suit</time><p>HELP challenges the Hollywood Community Plan update, putting the plan’s housing capacity in court.</p></li>
+            <li><time>8 years</time><p>Zoning capacity for 14,000 units stays frozen. Estimated carrying cost: $110 million.</p></li>
+            <li><time>2024</time><p>The plan is re-adopted with a revised environmental impact report.</p></li>
+          </ol>
+        </article>
+        <article class="case">
+          <div>
+            <div class="idx">Case 02 · Homes erased</div>
+            <h3>Sportsmen’s Lodge</h3>
+            <p>Studio City Residents Association fought a 520-unit project at Sportsmen’s Lodge. The housing did not survive the wait. The site was rebuilt as retail.</p>
+            <div class="impact">
+              <div><b>520 → 0</b><span>Homes left</span></div>
+              <div><b>4 yrs</b><span>Observed delay</span></div>
+              <div><b>$30M</b><span>Est. carrying cost</span></div>
+            </div>
+          </div>
+          <ol class="tl">
+            <li><time>2020</time><p>The association challenges the Sportsmen’s Lodge project. 520 apartments are in the proposal.</p></li>
+            <li><time>4 years</time><p>The case runs. Estimated carrying cost: $30 million.</p></li>
+            <li><time>Outcome</time><p>The housing count is cut to zero. What gets built is retail.</p></li>
+          </ol>
+        </article>
+        <article class="case">
+          <div>
+            <div class="idx">Case 03 · Settled for a contract</div>
+            <h3>Crossroads Hollywood</h3>
+            <p>UNITE HERE Local 11 sued a 950-unit mixed-use project. The atlas treats it as the case that set Los Angeles’s modern pattern. The appeal ended after a project labor agreement and wage covenants, not after a new environmental mitigation.</p>
+            <div class="impact">
+              <div><b>950</b><span>Units delayed</span></div>
+              <div><b>5 yrs</b><span>Observed delay</span></div>
+              <div><b>$42M</b><span>Est. carrying cost</span></div>
+            </div>
+          </div>
+          <ol class="tl">
+            <li><time>2018</time><p>UNITE HERE Local 11 sues Crossroads Hollywood.</p></li>
+            <li><time>5 years</time><p>950 homes wait. Estimated carrying cost: $42 million.</p></li>
+            <li><time>Settlement</time><p>The case resolves with a project labor agreement and wage covenants.</p></li>
+          </ol>
+        </article>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>Los Angeles ledger, 12 cases</caption>
+          <thead>
+            <tr>
+              <th>Project</th>
+              <th>Challenger</th>
+              <th>Homes</th>
+              <th>Delay</th>
+              <th>Est. cost</th>
+              <th>What the record shows</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>8150 Sunset Blvd.</td><td>Save Sunset Boulevard</td><td class="numc">229</td><td class="numc">4 yrs</td><td class="numc">$18M</td><td>EIR redone. Approved on the second pass.</td></tr>
+            <tr><td>Crossroads Hollywood</td><td>UNITE HERE Local 11</td><td class="numc">950</td><td class="numc">5 yrs</td><td class="numc">$42M</td><td>Settled with a PLA and wage covenants.</td></tr>
+            <tr><td>333 S. La Cienega, Television City</td><td>View-shed coalition</td><td class="numc">0</td><td class="numc">3 yrs</td><td class="numc">$24M</td><td>Commercial project. Still in court in 2026.</td></tr>
+            <tr><td>1850 Industrial St.</td><td>Coalition for Responsible Development</td><td class="numc">472</td><td class="numc">3 yrs</td><td class="numc">$11M</td><td>Settled. The shell dissolved.</td></tr>
+            <tr><td>Sportsmen’s Lodge</td><td>Studio City Residents Association</td><td class="numc">520</td><td class="numc">4 yrs</td><td class="numc">$30M</td><td>Cut to zero homes. Rebuilt as retail.</td></tr>
+            <tr><td>Hollywood Center towers</td><td>Stop the Millennium Hollywood</td><td class="numc">1,005</td><td class="numc">6 yrs</td><td class="numc">$60M</td><td>EIR vacated. Still in court in 2026.</td></tr>
+            <tr><td>Reseda Boulevard TOC</td><td>Individual litigant, pro per</td><td class="numc">138</td><td class="numc">2 yrs</td><td class="numc">$3.2M</td><td>Dismissed for lack of standing.</td></tr>
+            <tr><td>Lake Balboa SB 35</td><td>Concerned Lake Balboa Neighbors</td><td class="numc">360</td><td class="numc">1.5 yrs</td><td class="numc">$2.1M</td><td>Streamlining upheld.</td></tr>
+            <tr><td>UC Berkeley enrollment EIR</td><td>Save Berkeley’s Neighborhoods</td><td class="numc">0</td><td class="numc">2 yrs</td><td class="numc">—</td><td>AB 1307 reversed “students as noise.”</td></tr>
+            <tr><td>Hollywood Community Plan</td><td>HELP</td><td class="numc">14,000</td><td class="numc">8 yrs</td><td class="numc">$110M</td><td>Re-adopted in 2024 with a revised EIR.</td></tr>
+            <tr><td>1850 Wilshire Blvd.</td><td>IBEW Local 11</td><td class="numc">696</td><td class="numc">2 yrs</td><td class="numc">$14M</td><td>PLA. Construction cost up 8% a door.</td></tr>
+            <tr><td>6400 Sunset, 100% affordable</td><td>Sunset &amp; Vine Neighbors</td><td class="numc">369</td><td class="numc">0.5 yrs</td><td class="numc">$1.4M</td><td>Exemption upheld under ED1 and AB 1633.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine">Twelve cases, 18,739 units: 1,525 lost outright, 17,076 delayed and then approved, 138 dismissed on standing. Mean delay 3.4 years. $315.7 million in estimated carrying costs across the 11 cases with a cost figure. Source: Primary Design Co., LA CEQA Litigation Atlas, 2015–2025 cases. The delay can begin before the year a project is labeled in the atlas.</p>
+    </div>
+  </section>
+
+  <section class="section" id="cost">
+    <div class="wrap">
+      <div class="section-h">
+        <p class="eyebrow">Who pays the price</p>
+        <h2>Renters, veterans, students, riders.</h2>
+        <p class="deck">The filing fee is small. The bill shows up in rent, in a project that dies, and in the public works that get more expensive while a case sits.</p>
+      </div>
+      <div class="cost-grid">
+        <article class="cost-card">
+          <span class="big">47,999</span>
+          <h3>Renters</h3>
+          <p>That is the housing challenged in a single year, 2020, against a recent statewide pace of 110,784 homes a year. In the Los Angeles atlas alone, 1,525 of the homes in court were lost. Carrying costs do not stay on a pro forma. They move into the price of the units that survive.</p>
+        </article>
+        <article class="cost-card">
+          <span class="big">$262,500</span>
+          <h3>Veterans</h3>
+          <p>Liberty Lane in Redlands was a 100 percent affordable apartment project for veterans. After six years and a reported $21 million increase — about $262,500 a home — the project was killed. The published summary does not name the plaintiff.</p>
+        </article>
+        <article class="cost-card">
+          <span class="big">$80,000</span>
+          <h3>Students</h3>
+          <p>People’s Park student housing at UC Berkeley picked up a reported $88 million, about $80,000 a home, over three years. The plaintiff is unconfirmed here. At USC, a competing landlord’s suit added $56 million and about two years to University Gateway, more than 1,600 beds. In Berkeley, a neighborhood group’s enrollment case produced the “students are noise” holding. AB 1307 undid it.</p>
+        </article>
+        <article class="cost-card">
+          <span class="big">$4.9B</span>
+          <h3>Taxpayers</h3>
+          <p>In Holland &amp; Knight’s 2015 study, 49 percent of CEQA suits hit taxpayer-funded projects. LA Metro’s Southeast Gateway light rail picked up $4.9 billion and seven years. Sites Reservoir picked up $2.9 billion and nine or more years. The plaintiff on each is still unnamed in the summaries used here. The overrun is not.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site" id="tip">
+  <div class="wrap foot-grid">
+    <div>
+      <p class="eyebrow">Tip line</p>
+      <h2>Send a project.</h2>
+      <p class="fine">Appeal notices, withdrawal letters, and settlement stipulations. This page does not store what you type. It opens an email to <a href="mailto:tips@ceqaoffenders.org">tips@ceqaoffenders.org</a>. A correction goes to <a href="mailto:corrections@ceqaoffenders.org">corrections@ceqaoffenders.org</a>.</p>
+    </div>
+    <form id="tip-form">
+      <div class="form-row">
+        <label>Project <input name="project" required autocomplete="off"></label>
+        <label>City <input name="city" autocomplete="off"></label>
+      </div>
+      <label>Your email, if you want a reply <input name="from" type="email" autocomplete="email"></label>
+      <label>What the public record shows <textarea name="detail" required></textarea></label>
+      <button class="btn" type="submit">Open email</button>
+      <p id="form-status" role="status"></p>
+    </form>
+  </div>
+  <div class="wrap">
+    <h3 class="eyebrow" style="margin-top:2.5rem">Sources</h3>
+    <ul class="sources">
+      <li><a href="https://www.primarydesignco.com/la-ceqa-litigation-atlas">Primary Design Co., LA CEQA Litigation Atlas</a> — the 12-case ledger, delays, and carrying-cost estimates.</li>
+      <li><a href="http://www.chapmanlawreview.com/wp-content/uploads/2023/05/clr_26-1-57-hernandez.pdf">Jennifer Hernandez, Holland &amp; Knight, Chapman Law Review</a> — superior-court studies, the 2020 unit count, and the Los Angeles infill finding.</li>
+      <li><a href="https://centerforjobs.org/ca/special-reports/ceqa-lawsuit">Center for Jobs, 2020 housing lawsuits</a> — the 47,999-unit figure as reported from the Holland &amp; Knight work.</li>
+      <li><a href="https://lhc.ca.gov/report/california-environmental-quality-act-ceqa/">Little Hoover Commission Report #279 (May 2024)</a> — about 200 superior-court suits a year.</li>
+      <li><a href="https://yesonprop45.com/2026/10/16/prop-45-building-trades-unions-paid-88-million-ceqa-law-firms/">Yes on Proposition 45, October 2026</a> — compilation of Form 990 and LM-2 payments to the two firms, and the non-Los Angeles cost studies.</li>
+      <li><a href="https://www.calcities.org/home/post/2026/11/19/ceqa-study-finds-a-disconnect-between-statutory-exemptions-and-usage">League of California Cities, November 2026</a> — exemptions and the share that are routine repairs.</li>
+      <li><a href="https://www.cnps.org/conservation/ceqa-is-a-scapegoat-for-californias-housing-crisis/">California Native Plant Society, citing the Rose Foundation</a> — the 0.7 percent and 1.9 percent litigation rates.</li>
+      <li><a href="https://planning.lacity.gov/plndoc/Staff_Reports/2023/07-05-2023/VTT_74876_CN_1A.pdf">Los Angeles planning staff report, VTT-74876-CN</a> — SAFER / Lozeau Drury on 8th, Grand &amp; Hope.</li>
+      <li><a href="https://inewsource.org/2016/09/22/cory-briggs-unethical-criminal-appellate-court/">inewsource, September 22, 2016</a> — the Fourth District fee denial and Justice Huffman’s words.</li>
+      <li><a href="https://www.kpbs.org/news/2018/03/27/briggs-law-corp-loses-supreme-court-appeal-over-wa">KPBS, March 27, 2018</a> — the Supreme Court’s refusal to disturb the Wildomar sanctions.</li>
+      <li><a href="https://www.svvoice.com/construction-unions-make-ceqa-work-for-them/">Silicon Valley Voice</a> — LIUNA Local 270 and Lozeau Drury.</li>
+      <li><a href="https://phonyuniontreehuggers.com/">2014–2026 union CEQA registry</a> — administrative appeals for several front groups. Those cards are labeled as registry entries.</li>
+      <li><a href="https://adamsbroadwell.com/marc-joseph/">Adams Broadwell Joseph &amp; Cardozo</a>, <a href="https://lozeaudrury.com/richard-t-drury/">Lozeau Drury LLP</a>, and <a href="https://www.briggslawcorp.com/attorneys/cory-j-briggs/">Briggs Law Corporation</a> — the published biographies and headshots.</li>
+    </ul>
+    <div class="colophon">
+      <span>CEQA Offenders · The California Delay Ledger</span>
+      <span>Portraits published by the law firms themselves.</span>
+      <span>Public-record edition, December 2026.</span>
+    </div>
+  </div>
+</footer>
+
+<pre id="share-text" class="sr">CEQA OFFENDERS — The California Delay Ledger
+
+1. Adams Broadwell Joseph &amp; Cardozo — $69.3 million in reported union and nonprofit legal payments, 2011–2025. Los Angeles planners called the firm’s diesel and noise claims on 8th, Grand &amp; Hope unsubstantiated.
+2. Lozeau Drury LLP — $19.2 million from labor groups. On the same tower, staff called SAFER’s appeal inaccurate and in conflict with CEQA.
+3. Cory Briggs / Briggs Law Corp. — more than 30 co-located nonprofits. A Court of Appeal panel denied $258,000 in fees and wrote of “clearly unethical and possibly criminal conduct.” Terminating sanctions followed in Wildomar.
+4. Hollywoodians Encouraging Logical Planning — 14,000 units frozen for 8 years. Estimated carrying cost $110 million.
+5. UNITE HERE Local 11 — 950 units at Crossroads Hollywood delayed 5 years. Settled after a project labor agreement.
+6. SAFER — multi-city front used by both firms. A Banning appeal was withdrawn on January 18, 2022.
+7. CREED LA — Los Angeles front. City staff called the objections unsubstantiated.
+8. Stop the Millennium Hollywood — 1,005 units. EIR vacated. Still in court in 2026.
+9. Save Berkeley’s Neighborhoods — the “students are noise” precedent. AB 1307 reversed it.
+10. IBEW Local 11 — 696 units at 1850 Wilshire delayed 2 years. The PLA raised cost 8 percent per door.
+
+Figures: Holland &amp; Knight; LA CEQA Litigation Atlas; Form 990 and LM-2 compilation (October 2026); published court opinions.</pre>
+
+<script>
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var bar = document.querySelector(".progress");
+
+  function onScroll() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = "scaleX(" + (h > 0 ? window.scrollY / h : 0) + ")";
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  if (!reduce && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        io.unobserve(el);
+        var target = parseFloat(el.getAttribute("data-count"));
+        var decimals = parseInt(el.getAttribute("data-decimals") || "0", 10);
+        var prefix = el.getAttribute("data-prefix") || "";
+        var suffix = el.getAttribute("data-suffix") || "";
+        var start = performance.now();
+        function tick(now) {
+          var t = Math.min(1, (now - start) / 1100);
+          var eased = 1 - Math.pow(1 - t, 3);
+          var val = target * eased;
+          el.textContent = prefix + val.toLocaleString("en-US", {
+            minimumFractionDigits: decimals,
+            maximumFractionDigits: decimals
+          }) + suffix;
+          if (t < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll("[data-count]").forEach(function (el) { io.observe(el); });
+  }
+
+  var buttons = document.querySelectorAll("[data-filter]");
+  var items = document.querySelectorAll("[data-cat]");
+  var label = document.querySelector("[data-count-label]");
+  var faces = document.querySelector(".faces");
+
+  function apply(filter) {
+    var n = 0;
+    items.forEach(function (item) {
+      var show = filter === "all" || item.getAttribute("data-cat") === filter;
+      item.classList.toggle("is-hidden", !show);
+      if (show) n += 1;
+    });
+    buttons.forEach(function (b) {
+      var on = b.getAttribute("data-filter") === filter;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    if (faces) faces.classList.toggle("is-hidden", filter !== "all" && filter !== "firm");
+    if (label) label.textContent = filter === "all" ? "37 entries" : "Showing " + n;
+  }
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () { apply(b.getAttribute("data-filter")); });
+  });
+
+  var copyBtn = document.querySelector("[data-copy]");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", function () {
+      var text = document.getElementById("share-text").textContent.replace(/\s+\n/g, "\n").trim();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          copyBtn.textContent = "Copied";
+          setTimeout(function () { copyBtn.textContent = "Copy the top 10"; }, 1600);
+        }).catch(function () {
+          copyBtn.textContent = "Copy failed";
+        });
+      }
+    });
+  }
+
+  var menuBtn = document.querySelector(".menu-btn");
+  var nav = document.getElementById("nav-links");
+  if (menuBtn && nav) {
+    menuBtn.addEventListener("click", function () {
+      var open = nav.classList.toggle("is-open");
+      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    nav.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("click", function () {
+        nav.classList.remove("is-open");
+        menuBtn.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  var form = document.getElementById("tip-form");
+  if (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var fd = new FormData(form);
+      var project = String(fd.get("project") || "").trim();
+      var city = String(fd.get("city") || "").trim();
+      var detail = String(fd.get("detail") || "").trim();
+      var from = String(fd.get("from") || "").trim();
+      var body = [
+        "Project: " + project,
+        "City: " + (city || "(not given)"),
+        "From: " + (from || "(not given)"),
+        "",
+        detail
+      ].join("\n");
+      document.getElementById("form-status").textContent =
+        "Opening your email app. This page does not store the tip. If nothing opens, write to tips@ceqaoffenders.org.";
+      window.location.href = "mailto:tips@ceqaoffenders.org?subject=" +
+        encodeURIComponent("Project tip: " + project) +
+        "&body=" + encodeURIComponent(body);
+    });
+  }
+})();
+</script>
+</body>
+</html>
